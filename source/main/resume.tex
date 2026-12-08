@@ -9,9 +9,20 @@
 
 % Custom font
 % https://tug.org/FontCatalogue/robotoslablight/
-\usepackage[rm,light]{roboto}
+
 \usepackage[T1]{fontenc}
-\DeclareTextFontCommand{\textit}{\fontfamily{Roboto-TLF}\fontseries{l}\fontshape{it}\selectfont}
+\usepackage[rm]{roboto}
+
+% Use Light as the normal/default weight for the roman family.
+% This way, Roboto Slab Light is the default font family.
+\DeclareFontSeriesDefault[rm]{md}{l}
+% Italic uses Roboto Sans Light Italic, since Roboto Slab has no italic font
+\DeclareTextFontCommand{\textit}{
+  \fontfamily{Roboto-TLF}
+  \fontseries{l}
+  \fontshape{it}
+  \selectfont
+}
 
 % Automatic file modification date
 \usepackage{filemod}
@@ -40,7 +51,10 @@
 }
 % Ragged-right bullets (no squeezed/stretched lines or hyphenation)
 % Extra space between job entries and other description items
-\setlist[description]{itemsep=5pt}
+\setlist[description]{
+  itemsep=5pt,
+  before=\raggedright
+}
 
 
 % Single space after periods
@@ -72,7 +86,7 @@ I am an Appian Certified Senior Developer and Microsoft Certified Power Platform
 \section*{Education}\vspace{-0.5em}
 \begin{description}
   \item[Bachelor of Science in Molecular and Cellular Biology] University of Arizona, 2010.
-  \item[Master of Science in Molecular and Cellular Biology] University of Arizona, 2011-2014 (coursework partially completed).
+  \item[Graduate Coursework in Molecular and Cellular Biology] University of Arizona, 2011-2014.
 \end{description}
 
 \addcontentsline{toc}{section}{Experience}
